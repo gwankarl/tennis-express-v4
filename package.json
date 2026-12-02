@@ -1,0 +1,33 @@
+{
+  "name": "tennis-xpress",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "backend"
+  ],
+  "engines": {
+    "node": "24.22.2"
+  },
+  "packageManager": "npm@11.19.1",
+  "scripts": {
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspace=@tennis-xpress/backend",
+    "build": "npm run build --workspace=@tennis-xpress/backend",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build",
+    "test": "npm run test --workspace=@tennis-xpress/backend",
+    "test:watch": "npm run test:watch --workspace=@tennis-xpress/backend",
+    "test:coverage": "npm run test:coverage --workspace=@tennis-xpress/backend",
+    "dev": "npm run dev --workspace=@tennis-xpress/backend",
+    "start": "npm run start --workspace=@tennis-xpress/backend"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "prettier": "3.10.1",
+    "typescript-eslint": "^8.74.0"
+  }
+}

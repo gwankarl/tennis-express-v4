@@ -1,0 +1,10 @@
+import { env } from "./config/env.js";
+import { createApp } from "./app.js";
+
+const app = createApp();
+
+app.listen(env.PORT, () => {
+  console.info(
+    `Tennis-Xpress backend listening on port ${env.PORT} in ${env.NODE_ENV} mode`,
+  );
+});
