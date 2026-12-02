@@ -1,7 +1,8 @@
 import { Router } from "express";
+import { sendSuccess } from "../../shared/http/responses.js";
 
 export const systemRouter = Router();
 
 systemRouter.get("/health", (_request, response) => {
-  response.status(200).json({ status: "ok" });
+  sendSuccess(response, { status: "ok" });
 });
