@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "workspaces": [
-    "backend"
+    "backend",
+    "frontend"
   ],
   "engines": {
     "node": "24.22.2"
@@ -13,21 +14,29 @@
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "lint": "eslint .",
-    "typecheck": "npm run typecheck --workspace=@tennis-xpress/backend",
-    "build": "npm run build --workspace=@tennis-xpress/backend",
+    "typecheck": "npm run typecheck --workspace=@tennis-xpress/backend && npm run typecheck --workspace=@tennis-xpress/frontend",
+    "build": "npm run build --workspace=@tennis-xpress/backend && npm run build --workspace=@tennis-xpress/frontend",
+    "build:frontend": "npm run build --workspace=@tennis-xpress/frontend",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build",
-    "test": "npm run test --workspace=@tennis-xpress/backend",
+    "test": "npm run test --workspace=@tennis-xpress/backend && npm run test --workspace=@tennis-xpress/frontend",
     "test:watch": "npm run test:watch --workspace=@tennis-xpress/backend",
     "test:coverage": "npm run test:coverage --workspace=@tennis-xpress/backend",
+    "test:frontend": "npm run test --workspace=@tennis-xpress/frontend",
+    "test:watch:frontend": "npm run test:watch --workspace=@tennis-xpress/frontend",
+    "test:coverage:frontend": "npm run test:coverage --workspace=@tennis-xpress/frontend",
     "dev": "npm run dev --workspace=@tennis-xpress/backend",
+    "dev:frontend": "npm run dev --workspace=@tennis-xpress/frontend",
+    "preview:frontend": "npm run preview --workspace=@tennis-xpress/frontend",
     "start": "npm run start --workspace=@tennis-xpress/backend"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "prettier": "3.10.1",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.1"
   }
 }

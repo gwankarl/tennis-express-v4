@@ -18,7 +18,7 @@ describe("GET /health", () => {
       throw new Error("Could not determine the test server address.");
     }
 
-    const response = await fetch(`http://127.0.0.1:${address.port}/health`);
+    const response = await fetch(`http://127.0.0.1:${address.port}/api/v1/health`);
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ status: "ok" });
